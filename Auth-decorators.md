@@ -4,7 +4,7 @@ As a shortcut, you can use the `login_required()` decorator:
 
 ```py
 import graphene
-from graphql_jwt.decorators import login_required
+from graphql_extensions.auth.decorators import login_required
 
 
 class Query(graphene.ObjectType):
@@ -27,7 +27,7 @@ As a shortcut, you can use the convenient `user_passes_test()` decorator which r
 from django.contrib.auth import get_user_model
 
 import graphene
-from graphql_jwt.decorators import user_passes_test
+from graphql_extensions.auth.decorators import user_passes_test
 
 
 class Query(graphene.ObjectType):
@@ -51,7 +51,7 @@ The decorator may also take an iterable of permissions, in which case the user m
 
 ```py
 import graphene
-from graphql_jwt.decorators import permission_required
+from graphql_extensions.auth.decorators import permission_required
 
 
 class DeleteUser(graphene.Mutation):
@@ -79,7 +79,7 @@ Otherwise, the `PermissionDenied` exception will be raised.
 from django.contrib.auth import get_user_model
 
 import graphene
-from graphql_jwt.decorators import staff_member_required
+from graphql_extensions.auth.decorators import staff_member_required
 
 
 class Query(graphene.ObjectType):
